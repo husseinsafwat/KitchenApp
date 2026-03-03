@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Hussein's Kitchen</title>
+    <style>
+        /* Warm Restaurant Color Palette */
+        :root {
+            --primary-red: #A31F1F;
+            --cream-bg: #FFFDF5;
+            --dark-charcoal: #333333;
+            --soft-border: #E0D8C3;
+        }
+
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            margin: 0; 
+            padding: 40px; 
+            background-color: var(--cream-bg); 
+            color: var(--dark-charcoal);
+            line-height: 1.6;
+        }
+
+        h1 { color: var(--primary-red); text-align: center; font-size: 2.5rem; margin-bottom: 30px; }
+
+        .filter-bar { 
+            background: #ffffff; 
+            padding: 20px; 
+            border: 1px solid var(--soft-border);
+            border-radius: 12px; 
+            margin-bottom: 30px; 
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+
+        input, select, button { padding: 10px 15px; border-radius: 6px; border: 1px solid #ccc; }
+        button { background: var(--primary-red); color: white; border: none; cursor: pointer; transition: 0.3s; }
+        button:hover { background: #821818; }
+
+        .menu-item { 
+            background: white;
+            border-left: 5px solid var(--primary-red); 
+            padding: 20px; 
+            margin-bottom: 15px; 
+            border-radius: 4px; 
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+        .menu-item:hover { transform: scale(1.01); }
+
+        .status-on { color: #2e7d32; font-weight: bold; }
+        .status-off { color: #c62828; }
+    </style>
+</head>
+<body>
+
+    <h1>Hussein's Kitchen</h1>
+
+    <div class="filter-bar">
+        <div style="margin-bottom: 10px;">{{hello}}</div>
+        <form method="GET" action="">
+            <input type="text" name="search" placeholder="Search..." value="{{ request.GET.search }}">
+
+            <select name="category">
+                <option value="">All Categories</option>
+                <option value="Starter" {% if request.GET.category == 'Starter' %}selected{% endif %}>Starter</option>
+                <option value="Main Course" {% if request.GET.category == 'Main Course' %}selected{% endif %}>Main Course</option>
+                <option value="Dessert" {% if request.GET.category == 'Dessert' %}selected{% endif %}>Dessert</option>
+                <option value="Beverage" {% if request.GET.category == 'Beverage' %}selected{% endif %}>Beverage</option>
+            </select>
+
+            <button type="submit">submit</button>
+        </form>
+    </div>
+
+    {% for item in items %}
+        <div class="menu-item">
+            <div style="font-size: 1.2rem;"><strong>{{ item.name }}</strong></div>
+            <div style="font-size: 0.9rem; color: #666;">Category: {{ item.category }}</div>
+            <div style="font-weight: bold; color: var(--primary-red);">Price: ${{ item.price }}</div>
+            <div style="margin-top: 5px;">
+                {% if item.available %}
+                    <span class="status-on">✅ Available</span>
+                {% else %}
+                    <span class="status-off">❌ Out of Stock</span>
+                {% endif %}
+            </div>
+        </div>
+    {% empty %}
+        <p style="text-align: center;">No items match your search. Please try another term.</p>
+    {% endfor %}
+
+</body>
+</html>
